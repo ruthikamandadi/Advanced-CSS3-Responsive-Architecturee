@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <!-- =========================
+         SEO META TAGS
+    ========================== -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Advanced Responsive Portfolio</title>
+
+    <meta name="description"
+          content="Advanced responsive portfolio website using CSS Grid, Flexbox, media queries, and dark/light mode.">
+
+    <!-- =========================
+         CSS START
+    ========================== -->
+
+    <style>
+
+        /* =========================
+           CSS VARIABLES
+        ========================== */
+
+        :root {
+
+            --bg-color: #ffffff;
+            --text-color: #111111;
+            --primary-color: #4f46e5;
+            --card-color: #f3f4f6;
+            --nav-color: #ffffff;
+            --shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+        }
+
+        /* DARK MODE */
+
+        body.dark-mode {
+
+            --bg-color: #111827;
+            --text-color: #f9fafb;
+            --primary-color: #818cf8;
+            --card-color: #1f2937;
+            --nav-color: #0f172a;
+            --shadow: 0 4px 12px rgba(255,255,255,0.1);
+
+        }
+
+        /* =========================
+           RESET
+        ========================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* =========================
+           BODY
+        ========================== */
+
+        body {
+
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: 0.3s ease;
+        }
+
+        /* =========================
+           HEADER
+        ========================== */
+
+        header {
+
+            background-color: var(--nav-color);
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow);
+
+            /* FLEXBOX */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================== */
+
+        nav ul {
+
+            display: flex;
+            gap: 1rem;
+            list-style: none;
+        }
+
+        nav a {
+
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+
+            color: var(--primary-color);
+        }
+
+        /* =========================
+           DARK MODE BUTTON
+        ========================== */
+
+        .theme-btn {
+
+            padding: 0.6rem 1rem;
+            border: none;
+            background-color: var(--primary-color);
+            color: white;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        /* =========================
+           HERO SECTION
+        ========================== */
+
+        .hero {
+
+            min-height: 80vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+
+            padding: 2rem;
+        }
+
+        .hero-content h2 {
+
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+
+            max-width: 600px;
+            margin: auto;
+            font-size: 1.1rem;
+        }
+
+        /* =========================
+           GRID LAYOUT
+        ========================== */
+
+        .grid-layout {
+
+            display: grid;
+
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+            gap: 2rem;
+
+            padding: 2rem;
+        }
+
+        /* =========================
+           CARD DESIGN
+        ========================== */
+
+        .card {
+
+            background-color: var(--card-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+
+            transform: translateY(-8px);
+        }
+
+        .card h3 {
+
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* =========================
+           SKILLS FLEXBOX
+        ========================== */
+
+        .skills {
+
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .skill {
+
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+        }
+
+        /* =========================
+           CONTACT FORM
+        ========================== */
+
+        .contact {
+
+            padding: 2rem;
+        }
+
+        form {
+
+            max-width: 600px;
+            margin: auto;
+
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        input,
+        textarea {
+
+            padding: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        input:focus,
+        textarea:focus {
+
+            outline: 2px solid var(--primary-color);
+        }
+
+        button {
+
+            padding: 1rem;
+            border: none;
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            background-color: var(--nav-color);
+        }
+
+        /* =========================
+           MOBILE FIRST MEDIA QUERIES
+        ========================== */
+
+        /* TABLET */
+
+        @media (min-width: 768px) {
+
+            .hero-content h2 {
+
+                font-size: 3.5rem;
+            }
+
+            nav ul {
+
+                gap: 2rem;
+            }
+        }
+
+        /* DESKTOP */
+
+        @media (min-width: 1024px) {
+
+            .hero {
+
+                padding: 4rem;
+            }
+
+            .hero-content p {
+
+                font-size: 1.3rem;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         HEADER
+    ========================== -->
+
+    <header>
+
+        <h1>Ruthika Portfolio</h1>
+
+        <!-- FLEXBOX NAVIGATION -->
+
+        <nav aria-label="Main Navigation">
+
+            <ul>
+
+                <li><a href="#home">Home</a></li>
+
+                <li><a href="#about">About</a></li>
+
+                <li><a href="#projects">Projects</a></li>
+
+                <li><a href="#contact">Contact</a></li>
+
+            </ul>
+
+        </nav>
+
+        <!-- DARK MODE BUTTON -->
+
+        <button class="theme-btn" onclick="toggleTheme()">
+
+            Toggle Theme
+
+        </button>
+
+    </header>
+
+    <!-- =========================
+         HERO SECTION
+    ========================== -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h2>Modern Responsive Portfolio</h2>
+
+            <p>
+
+                A fully responsive portfolio website built using
+                advanced CSS3, CSS Grid, Flexbox, media queries,
+                and dynamic light/dark mode themes.
+
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- =========================
+         GRID SECTION
+    ========================== -->
+
+    <main class="grid-layout">
+
+        <!-- ABOUT CARD -->
+
+        <article class="card" id="about">
+
+            <h3>About Me</h3>
+
+            <p>
+
+                Passionate web developer focused on
+                accessibility, responsive design,
+                and modern frontend technologies.
+
+            </p>
+
+        </article>
+
+        <!-- SKILLS CARD -->
+
+        <article class="card">
+
+            <h3>Skills</h3>
+
+            <div class="skills">
+
+                <span class="skill">HTML5</span>
+
+                <span class="skill">CSS3</span>
+
+                <span class="skill">JavaScript</span>
+
+                <span class="skill">Python</span>
+
+                <span class="skill">SQL</span>
+
+            </div>
+
+        </article>
+
+        <!-- PROJECTS CARD -->
+
+        <article class="card" id="projects">
+
+            <h3>Projects</h3>
+
+            <p>
+
+                Responsive portfolio websites,
+                automation tools, and database
+                management applications.
+
+            </p>
+
+        </article>
+
+    </main>
+
+    <!-- =========================
+         CONTACT SECTION
+    ========================== -->
+
+    <section class="contact" id="contact">
+
+        <h2 style="text-align:center; margin-bottom:1rem;">
+
+            Contact Me
+
+        </h2>
+
+        <!-- ACCESSIBLE FORM -->
+
+        <form aria-label="Contact Form">
+
+            <input
+                type="text"
+                placeholder="Full Name"
+                required
+            >
+
+            <input
+                type="email"
+                placeholder="Email Address"
+                required
+            >
+
+            <textarea
+                rows="6"
+                placeholder="Your Message"
+                required
+            ></textarea>
+
+            <button type="submit">
+
+                Send Message
+
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <p>
+
+            © 2026 Ruthika Portfolio | Responsive CSS3 Design
+
+        </p>
+
+    </footer>
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script>
+
+        function toggleTheme() {
+
+            document.body.classList.toggle("dark-mode");
+        }
+
+    </script>
+
+</body>
+</html>
